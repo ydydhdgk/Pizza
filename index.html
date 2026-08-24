@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шляпная пицца</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #1a1a2e;
+            font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+            padding: 16px;
+        }
+
+        .card {
+            max-width: 420px;
+            width: 100%;
+            background: #16213e;
+            border-radius: 40px;
+            padding: 32px 24px 28px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Картинка — сверху */
+        .image-wrapper {
+            width: 100%;
+            border-radius: 28px;
+            overflow: hidden;
+            background: #0f3460;
+            margin-bottom: 24px;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s ease;
+            border: 2px solid #e94560;
+        }
+
+        .image-wrapper:hover {
+            transform: scale(1.01);
+        }
+
+        .image-wrapper:active {
+            transform: scale(0.97);
+        }
+
+        .image-wrapper img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        /* Кнопка */
+        .action-button {
+            width: 100%;
+            padding: 18px 24px;
+            background: #e94560;
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 0 #b81a3a;
+            letter-spacing: 0.5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-button:hover {
+            background: #ff4d6d;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #b81a3a;
+        }
+
+        .action-button:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b81a3a;
+        }
+
+        /* Аудио-элемент скрыт */
+        #soundPlayer {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- КАРТИНКА (выше кнопки) -->
+        <div class="image-wrapper" id="imageClick">
+            <img src="pizza.jpg" alt="Шляпная пицца">
+        </div>
+
+        <!-- КНОПКА (ниже картинки) -->
+        <button class="action-button" id="telegramBtn">
+            🍕 Шляпная пицца
+        </button>
+
+        <!-- Скрытый аудио-плеер -->
+        <audio id="soundPlayer" preload="auto">
+            <source src="sound.mp3" type="audio/mpeg">
+            Ваш браузер не поддерживает аудио.
+        </audio>
+    </div>
+
+    <script>
+        // 1. Кнопка → переход в Telegram
+        document.getElementById('telegramBtn').addEventListener('click', function() {
+            window.open('https://t.me/hat_pizzza', '_blank');
+        });
+
+        // 2. Картинка → воспроизведение звука
+        const image = document.getElementById('imageClick');
+        const audio = document.getElementById('soundPlayer');
+
+        image.addEventListener('click', function() {
+            audio.currentTime = 0;
+            audio.play().catch(error => {
+                console.log('Нажмите на картинку ещё раз, чтобы включить звук');
+            });
+        });
+
+        audio.addEventListener('error', function() {
+            console.warn('Файл sound.mp3 не найден. Положите его в ту же папку.');
+        });
+    </script>
+
+</body>
+</html>
